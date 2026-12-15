@@ -102,9 +102,10 @@ export function ChangePasswordModal({
     <BottomSheetModal
       ref={sheetRef}
       enableDynamicSizing
+      maxDynamicContentSize={layout.height * 0.88}
       enablePanDownToClose
       topInset={insets.top}
-      keyboardBehavior="interactive"
+      keyboardBehavior="extend"
       keyboardBlurBehavior="restore"
       android_keyboardInputMode="adjustResize"
       backdropComponent={renderBackdrop}

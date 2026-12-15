@@ -12,13 +12,14 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "albiruniguru",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.albiruni.guru"
     },
     "android": {
       "package": "com.albiruni.guru",
       "edgeToEdgeEnabled": true,
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -26,6 +27,15 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ],
       "blockedPermissions": ["android.permission.RECORD_AUDIO"]
     },
     "web": {
@@ -50,9 +60,15 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Al-Biruni Guru memerlukan akses galeri untuk mengunggah foto kegiatan siswa.",
-          "cameraPermission": "Al-Biruni Guru memerlukan akses kamera untuk mengambil foto kegiatan siswa.",
+          "photosPermission": "Al-Biruni Aunty memerlukan akses galeri untuk mengunggah foto kegiatan siswa.",
+          "cameraPermission": "Al-Biruni Aunty memerlukan akses kamera untuk mengambil foto kegiatan siswa.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Al-Biruni Aunty menggunakan lokasi perangkat saat melakukan absensi check-in dan check-out."
         }
       ],
       [
@@ -60,7 +76,8 @@
         {
           "icon": "./assets/images/notification-icon.png",
           "color": "#1E3A8A",
-          "defaultChannel": "default"
+          "defaultChannel": "albiruni_salam_v1",
+          "sounds": ["./assets/sounds/albiruni_notif.wav"]
         }
       ],
       "expo-sharing",
@@ -69,11 +86,8 @@
         {
           "backgroundColor": "#F8FAFC",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 240,
-          "dark": {
-            "backgroundColor": "#0B1120",
-            "image": "./assets/images/splash-icon-dark.png"
-          }
+          "imageWidth": 220,
+          "resizeMode": "contain"
         }
       ],
       "expo-status-bar"

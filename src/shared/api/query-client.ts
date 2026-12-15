@@ -35,6 +35,10 @@ export const queryKeys = {
     ["guru", "lesson-plans", hari, page] as const,
   lessonPlanDetail: (id: number) =>
     ["guru", "lesson-plans", "detail", id] as const,
+  notificationsRoot: ["notifications"] as const,
+  notificationsList: (unreadOnly: boolean) =>
+    ["notifications", "list", unreadOnly] as const,
+  notificationsUnread: ["notifications", "unread-count"] as const,
 };
 
 function onAppStateChange(status: AppStateStatus): void {

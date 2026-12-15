@@ -1,7 +1,5 @@
-import { useColorScheme } from "react-native";
 import {
   borderWidths,
-  darkPalette,
   elevation,
   fontFamily,
   iconSize,
@@ -23,23 +21,22 @@ export interface AppTheme extends ColorPalette {
   motion: typeof motion;
   fontFamily: typeof fontFamily;
   typography: typeof typography;
-  ctaElevation: typeof elevation.ctaLight | typeof elevation.ctaDark;
+  ctaElevation: typeof elevation.ctaLight;
 }
 
-export function useAppTheme(): AppTheme {
-  const scheme = useColorScheme();
-  const palette = scheme === "dark" ? darkPalette : lightPalette;
+const lightThemeValue: AppTheme = {
+  ...lightPalette,
+  spacing,
+  radii,
+  borderWidths,
+  touchTarget,
+  iconSize,
+  motion,
+  fontFamily,
+  typography,
+  ctaElevation: elevation.ctaLight,
+};
 
-  return {
-    ...palette,
-    spacing,
-    radii,
-    borderWidths,
-    touchTarget,
-    iconSize,
-    motion,
-    fontFamily,
-    typography,
-    ctaElevation: palette.isDark ? elevation.ctaDark : elevation.ctaLight,
-  };
+export function useAppTheme(): AppTheme {
+  return lightThemeValue;
 }

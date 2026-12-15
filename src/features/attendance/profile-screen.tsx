@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { KeyRound, LogOut } from "lucide-react-native";
+import { KeyRound, LogOut, Shield } from "lucide-react-native";
 import { useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";
 import { toast } from "sonner-native";
@@ -12,6 +12,7 @@ import { useProfilePhotoUpload } from "@/features/attendance/use-profile-photo";
 import { useAuth } from "@/features/auth/auth-context";
 import { ChangePasswordModal } from "@/features/auth/change-password-modal";
 import { AppButton } from "@/shared/ui/app-button";
+import { DevicePermissionsModal } from "@/shared/ui/device-permissions-modal";
 import { PhotoSourceSheet } from "@/shared/ui/photo-source-sheet";
 import { ScreenShell } from "@/shared/ui/screen-shell";
 import { SectionCard } from "@/shared/ui/section-card";
@@ -81,6 +82,7 @@ export function ProfileScreen() {
 
   const [togglingBiometric, setTogglingBiometric] = useState(false);
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
+  const [permissionsModalOpen, setPermissionsModalOpen] = useState(false);
 
   useScreenTour({
     screenKey: "profile",
@@ -169,6 +171,12 @@ export function ProfileScreen() {
       <TourTarget screenKey="profile" stepId="actions">
         <View style={[styles.actionsGroup, { gap: theme.spacing.sm }]}>
           <AppButton
+            label="Izin Perangkat (Notif, Kamera, GPS)"
+            variant="outline"
+            onPress={() => setPermissionsModalOpen(true)}
+            icon={<Shield size={theme.iconSize.sm} color={theme.primary} />}
+          />
+          <AppButton
             label="Ubah Kata Sandi"
             variant="outline"
             onPress={() => setPasswordModalOpen(true)}
@@ -196,6 +204,11 @@ export function ProfileScreen() {
       <ChangePasswordModal
         visible={passwordModalOpen}
         onClose={() => setPasswordModalOpen(false)}
+      />
+
+      <DevicePermissionsModal
+        visible={permissionsModalOpen}
+        onClose={() => setPermissionsModalOpen(false)}
       />
     </ScreenShell>
   );

@@ -1,13 +1,12 @@
-import { Image } from "expo-image";
 import { Camera, Image as ImageIcon } from "lucide-react-native";
 import { Controller, type Control } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
 import type { DailyReportFormValues } from "@/features/daily-report/daily-report-schemas";
 import { AppButton } from "@/shared/ui/app-button";
 import { AppInput } from "@/shared/ui/app-input";
+import { FlexiblePhoto } from "@/shared/ui/flexible-photo";
 import { SectionCard } from "@/shared/ui/section-card";
 import { useAppTheme } from "@/shared/ui/theme";
-import { layoutBounds } from "@/shared/ui/tokens";
 
 interface ReportPhotoNotesSectionProps {
   control: Control<DailyReportFormValues>;
@@ -29,14 +28,8 @@ export function ReportPhotoNotesSection({
   return (
     <SectionCard title="Foto Kegiatan & Catatan">
       {photoPreviewUrl ? (
-        <Image
-          source={{ uri: photoPreviewUrl }}
-          style={{
-            width: "100%",
-            height: layoutBounds.reportPhotoHeight,
-            borderRadius: theme.radii.md,
-          }}
-          contentFit="cover"
+        <FlexiblePhoto
+          uri={photoPreviewUrl}
           accessibilityLabel="Pratinjau foto kegiatan siswa"
         />
       ) : null}

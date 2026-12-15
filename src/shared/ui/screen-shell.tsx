@@ -10,10 +10,10 @@ import {
   KeyboardAvoidingView,
   Platform,
   RefreshControl,
-  ScrollView,
   StyleSheet,
   View,
 } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import {
   SafeAreaView,
   useSafeAreaInsets,
@@ -29,20 +29,32 @@ interface ScreenShellProps {
   header?: ReactNode;
   hasNativeHeader?: boolean;
   hideProfileHeaderAction?: boolean;
+  hideNotificationsHeaderAction?: boolean;
   inTabBar?: boolean;
   refreshing?: boolean;
   onRefresh?: () => void;
   scrollable?: boolean;
 }
 
-function NativeStackHeaderSync({ hideProfile }: { hideProfile: boolean }) {
+function NativeStackHeaderSync({
+  hideProfile,
+  hideNotifications,
+}: {
+  hideProfile: boolean;
+  hideNotifications: boolean;
+}) {
   const navigation = useNavigation();
 
   useLayoutEffect(() => {
     navigation.setOptions({
-      headerRight: () => <HeaderIconActions hideProfile={hideProfile} />,
+      headerRight: () => (
+        <HeaderIconActions
+          hideProfile={hideProfile}
+          hideNotifications={hideNotifications}
+        />
+      ),
     });
-  }, [hideProfile, navigation]);
+  }, [hideNotifications, hideProfile, navigation]);
 
   return null;
 }
@@ -52,6 +64,7 @@ export function ScreenShell({
   header,
   hasNativeHeader = false,
   hideProfileHeaderAction = false,
+  hideNotificationsHeaderAction = false,
   inTabBar = false,
   refreshing = false,
   onRefresh,
@@ -60,7 +73,7 @@ export function ScreenShell({
   const theme = useAppTheme();
   const layout = useResponsiveLayout();
   const insets = useSafeAreaInsets();
-  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const scrollRef = useRef<ComponentRef<typeof KeyboardAwareScrollView>>(null);
   const scrollYRef = useRef(0);
 
   const scrollContextValue = useMemo(
@@ -93,60 +106,40 @@ export function ScreenShell({
       style={[styles.safeArea, { backgroundColor: theme.background }]}
     >
       {hasNativeHeader ? (
-        <NativeStackHeaderSync hideProfile={hideProfileHeaderAction} />
+        <NativeStackHeaderSync
+          hideProfile={hideProfileHeaderAction}
+          hideNotifications={hideNotificationsHeaderAction}
+        />
       ) : null}
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={styles.flexOne}
-      >
-        {scrollable ? (
-          <ScreenScrollContext.Provider value={scrollContextValue}>
-            <ScrollView
-              ref={scrollRef}
-              onScroll={(event) => {
-                scrollYRef.current = event.nativeEvent.contentOffset.y;
-              }}
-              scrollEventThrottle={16}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{
-                paddingBottom: scrollBottomPadding,
-              }}
-              refreshControl={
-                onRefresh ? (
-                  <RefreshControl
-                    refreshing={refreshing}
-                    onRefresh={onRefresh}
-                    tintColor={theme.primary}
-                  />
-                ) : undefined
-              }
-            >
-              {header}
-              <View
-                style={[
-                  styles.bodyContainer,
-                  {
-                    paddingHorizontal: layout.gutter,
-                    paddingTop:
-                      header || hasNativeHeader
-                        ? theme.spacing.sm
-                        : theme.spacing.lg,
-                    maxWidth: layout.contentMaxWidth,
-                    gap: theme.spacing.sectionGap,
-                  },
-                ]}
-              >
-                {children}
-              </View>
-            </ScrollView>
-          </ScreenScrollContext.Provider>
-        ) : (
-          <View style={styles.flexOne}>
+      {scrollable ? (
+        <ScreenScrollContext.Provider value={scrollContextValue}>
+          <KeyboardAwareScrollView
+            ref={scrollRef}
+            bottomOffset={56}
+            extraKeyboardSpace={theme.spacing.lg}
+            onScroll={(event) => {
+              scrollYRef.current = event.nativeEvent.contentOffset.y;
+            }}
+            scrollEventThrottle={16}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{
+              paddingBottom: scrollBottomPadding,
+            }}
+            refreshControl={
+              onRefresh ? (
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={onRefresh}
+                  tintColor={theme.primary}
+                />
+              ) : undefined
+            }
+          >
             {header}
             <View
               style={[
-                styles.staticBody,
+                styles.bodyContainer,
                 {
                   paddingHorizontal: layout.gutter,
                   paddingTop:
@@ -154,14 +147,37 @@ export function ScreenShell({
                       ? theme.spacing.sm
                       : theme.spacing.lg,
                   maxWidth: layout.contentMaxWidth,
+                  gap: theme.spacing.sectionGap,
                 },
               ]}
             >
               {children}
             </View>
+          </KeyboardAwareScrollView>
+        </ScreenScrollContext.Provider>
+      ) : (
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={styles.flexOne}
+        >
+          {header}
+          <View
+            style={[
+              styles.staticBody,
+              {
+                paddingHorizontal: layout.gutter,
+                paddingTop:
+                  header || hasNativeHeader
+                    ? theme.spacing.sm
+                    : theme.spacing.lg,
+                maxWidth: layout.contentMaxWidth,
+              },
+            ]}
+          >
+            {children}
           </View>
-        )}
-      </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
+      )}
     </SafeAreaView>
   );
 }

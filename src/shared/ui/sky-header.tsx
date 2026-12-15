@@ -67,9 +67,9 @@ export function SkyHeader({
           ]}
         >
           {leftSlot || rightSlot ? (
-            <View style={styles.topBar}>
-              <View style={styles.slot}>{leftSlot}</View>
-              <View style={styles.slot}>{rightSlot}</View>
+            <View style={[styles.topBar, { gap: theme.spacing.xs }]}>
+              <View style={styles.leftSlot}>{leftSlot}</View>
+              <View style={styles.rightSlot}>{rightSlot}</View>
             </View>
           ) : null}
           {children}
@@ -107,7 +107,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  slot: {
+  leftSlot: {
+    flex: 1,
+    justifyContent: "center",
+  },
+  rightSlot: {
+    flexShrink: 0,
     justifyContent: "center",
   },
   wave: {

@@ -1,10 +1,9 @@
-import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
 import type { DailyReportItem } from "@/shared/api/types";
+import { FlexiblePhoto } from "@/shared/ui/flexible-photo";
 import { SectionCard } from "@/shared/ui/section-card";
 import { StatusPill } from "@/shared/ui/status-pill";
 import { useAppTheme } from "@/shared/ui/theme";
-import { layoutBounds } from "@/shared/ui/tokens";
 
 function InfoLine({ label, value }: { label: string; value: string }) {
   const theme = useAppTheme();
@@ -146,18 +145,10 @@ export function DetailSummaryCard({ report }: { report: DailyReportItem }) {
 }
 
 export function DetailPhotoCard({ photoUrl }: { photoUrl: string }) {
-  const theme = useAppTheme();
-
   return (
     <SectionCard title="Foto Kegiatan">
-      <Image
-        source={{ uri: photoUrl }}
-        style={{
-          width: "100%",
-          height: layoutBounds.reportPhotoHeight,
-          borderRadius: theme.radii.md,
-        }}
-        contentFit="cover"
+      <FlexiblePhoto
+        uri={photoUrl}
         accessibilityLabel="Foto kegiatan siswa"
       />
     </SectionCard>

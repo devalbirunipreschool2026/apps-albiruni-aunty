@@ -1,6 +1,7 @@
 import Constants from "expo-constants";
 import * as Device from "expo-device";
 import {
+  addNotificationReceivedListener,
   AndroidImportance,
   DEFAULT_ACTION_IDENTIFIER,
   getDevicePushTokenAsync,
@@ -24,15 +25,18 @@ setNotificationHandler({
   }),
 });
 
+export const NOTIFICATION_CHANNEL_ID = "albiruni_salam_v1";
+
 let startupPermissionRequested = false;
 
 export async function ensureAndroidNotificationChannel(): Promise<void> {
   if (Platform.OS !== "android") {
     return;
   }
-  await setNotificationChannelAsync("default", {
+  await setNotificationChannelAsync(NOTIFICATION_CHANNEL_ID, {
     name: "Al-Biruni Notifikasi",
     importance: AndroidImportance.HIGH,
+    sound: "albiruni_notif.wav",
     vibrationPattern: [0, 250, 250, 250],
     lightColor: "#1E3A8A",
   });
@@ -123,15 +127,25 @@ export async function unregisterDevicePushToken(
 }
 
 export function useNotificationDeepLink(
-  onNavigate: (url: string, data: Record<string, unknown>) => void
+  onNavigate: (url: string, data: Record<string, unknown>) => void,
+  onForegroundReceived?: () => void
 ): void {
   const lastResponse = useLastNotificationResponse();
   const onNavigateRef = useRef(onNavigate);
+  const onReceivedRef = useRef(onForegroundReceived);
   const lastHandledIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     onNavigateRef.current = onNavigate;
-  }, [onNavigate]);
+    onReceivedRef.current = onForegroundReceived;
+  }, [onForegroundReceived, onNavigate]);
+
+  useEffect(() => {
+    const sub = addNotificationReceivedListener(() => {
+      onReceivedRef.current?.();
+    });
+    return () => sub.remove();
+  }, []);
 
   useEffect(() => {
     if (
@@ -153,7 +167,12 @@ export function useNotificationDeepLink(
 
     lastHandledIdRef.current = identifier;
     const record = rawData as Record<string, unknown>;
-    const url = typeof record.url === "string" ? record.url : "";
-    onNavigateRef.current(url, record);
+    const targetUrl =
+      typeof record.target_url === "string"
+        ? record.target_url
+        : typeof record.url === "string"
+          ? record.url
+          : "";
+    onNavigateRef.current(targetUrl, record);
   }, [lastResponse]);
 }

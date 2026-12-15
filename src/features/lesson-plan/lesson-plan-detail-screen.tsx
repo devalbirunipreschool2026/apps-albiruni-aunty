@@ -1,9 +1,9 @@
-import { Image } from "expo-image";
 import * as WebBrowser from "expo-web-browser";
 import { ExternalLink, FileText, Video } from "lucide-react-native";
 import { StyleSheet, Text, View } from "react-native";
 import { useLessonPlanDetailQuery } from "@/features/lesson-plan/use-lesson-plans";
 import { AppButton } from "@/shared/ui/app-button";
+import { FlexiblePhoto } from "@/shared/ui/flexible-photo";
 import { ScreenShell } from "@/shared/ui/screen-shell";
 import { SectionCard } from "@/shared/ui/section-card";
 import { StateCard } from "@/shared/ui/state-card";
@@ -12,7 +12,6 @@ import { useAppTheme } from "@/shared/ui/theme";
 import { SCREEN_TOURS } from "@/shared/ui/tour/screen-tours";
 import { useScreenTour } from "@/shared/ui/tour/tour-context";
 import { TourTarget } from "@/shared/ui/tour/tour-target";
-import { layoutBounds } from "@/shared/ui/tokens";
 
 interface LessonPlanDetailScreenProps {
   planId: number;
@@ -149,14 +148,8 @@ export function LessonPlanDetailScreen({
                 ) : null}
 
                 {item.foto_url ? (
-                  <Image
-                    source={{ uri: item.foto_url }}
-                    style={{
-                      width: "100%",
-                      height: layoutBounds.lessonPlanPhotoHeight,
-                      borderRadius: theme.radii.md,
-                    }}
-                    contentFit="cover"
+                  <FlexiblePhoto
+                    uri={item.foto_url}
                     accessibilityLabel={`Ilustrasi ${item.nama_aktivitas}`}
                   />
                 ) : null}

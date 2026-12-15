@@ -9,6 +9,7 @@ import {
 } from "@/features/attendance/attendance-api";
 import { getAttendanceErrorMessage } from "@/features/attendance/attendance-formatters";
 import { queryKeys } from "@/shared/api/query-client";
+import { getOptionalCurrentCoords } from "@/shared/lib/device-permissions";
 
 export function useDashboardQuery() {
   return useQuery({
@@ -48,7 +49,8 @@ export function useAttendanceMutations(onSuccessReset?: () => void) {
 
   const checkInMutation = useMutation({
     mutationFn: async (note: string) => {
-      const res = await submitGuruCheckIn(note);
+      const coords = await getOptionalCurrentCoords();
+      const res = await submitGuruCheckIn(note, coords);
       if (!res.ok) {
         throw new Error(res.message);
       }
@@ -70,7 +72,8 @@ export function useAttendanceMutations(onSuccessReset?: () => void) {
 
   const checkOutMutation = useMutation({
     mutationFn: async (note: string) => {
-      const res = await submitGuruCheckOut(note);
+      const coords = await getOptionalCurrentCoords();
+      const res = await submitGuruCheckOut(note, coords);
       if (!res.ok) {
         throw new Error(res.message);
       }

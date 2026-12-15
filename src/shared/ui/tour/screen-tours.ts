@@ -113,4 +113,21 @@ export const SCREEN_TOURS = {
       placement: "top",
     },
   ] satisfies TourStepConfig[],
+
+  notifications: [
+    {
+      id: "controls",
+      title: "Filter & Tandai Dibaca",
+      description:
+        "Saring pesan yang belum dibaca atau tandai seluruh notifikasi sebagai sudah dibaca sekaligus.",
+      placement: "bottom",
+    },
+    {
+      id: "list",
+      title: "Kotak Masuk Notifikasi",
+      description:
+        "Ketuk setiap notifikasi untuk menandai dibaca otomatis dan langsung menuju halaman terkait.",
+      placement: "top",
+    },
+  ] satisfies TourStepConfig[],
 };

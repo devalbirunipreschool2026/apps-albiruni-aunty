@@ -19,21 +19,42 @@ export async function fetchGuruAttendance(): Promise<
   return apiRequest<{ data: GuruAttendanceData }>("/guru/absensi");
 }
 
+export interface AttendanceCoords {
+  latitude: number;
+  longitude: number;
+}
+
 export async function submitGuruCheckIn(
-  catatan: string
+  catatan: string,
+  coords?: AttendanceCoords | null
 ): Promise<ApiResponse<{ data: GuruAttendanceItem }>> {
+  const body = coords
+    ? {
+        catatan: catatan.trim() || null,
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+      }
+    : { catatan: catatan.trim() || null };
   return apiRequest<{ data: GuruAttendanceItem }>("/guru/absensi/check-in", {
     method: "POST",
-    body: { catatan: catatan.trim() || null },
+    body,
   });
 }
 
 export async function submitGuruCheckOut(
-  catatan: string
+  catatan: string,
+  coords?: AttendanceCoords | null
 ): Promise<ApiResponse<{ data: GuruAttendanceItem }>> {
+  const body = coords
+    ? {
+        catatan: catatan.trim() || null,
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+      }
+    : { catatan: catatan.trim() || null };
   return apiRequest<{ data: GuruAttendanceItem }>("/guru/absensi/check-out", {
     method: "POST",
-    body: { catatan: catatan.trim() || null },
+    body,
   });
 }
 
