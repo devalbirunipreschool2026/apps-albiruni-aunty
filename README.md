@@ -6,7 +6,7 @@
   <img src="assets/images/albiruni/images/assets/albiruni/ba-albiruni.png" alt="Al-Biruni Preschool & Day Care" width="760" />
 </p>
 
-# albiruni-guru
+# APPS AL-BIRUNI AUNTY
 
 Operational mobile application (`com.albiruni.guru`) for teachers (Aunty) at Al-Biruni Preschool & Day Care, built with Expo SDK 58, React Native 0.88, and Expo Router.
 
