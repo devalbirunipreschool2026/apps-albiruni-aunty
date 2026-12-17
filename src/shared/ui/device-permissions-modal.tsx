@@ -37,10 +37,19 @@ export function DevicePermissionsModal({
   }, []);
 
   useEffect(() => {
-    if (visible) {
-      void refresh();
+    if (!visible) {
+      return undefined;
     }
-  }, [refresh, visible]);
+    let cancelled = false;
+    void getAllDevicePermissionsSnapshot().then((next) => {
+      if (!cancelled) {
+        setSnapshot(next);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [visible]);
 
   const handleRequestAll = async () => {
     setRequesting(true);

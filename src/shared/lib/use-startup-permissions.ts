@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { InteractionManager } from "react-native";
 import {
   getAllDevicePermissionsSnapshot,
   hasCompletedPermissionsOnboarding,
@@ -15,27 +14,33 @@ export function useStartupPermissionsPrompt(ready: boolean) {
     }
 
     let cancelled = false;
-    const task = InteractionManager.runAfterInteractions(() => {
-      void (async () => {
-        const done = await hasCompletedPermissionsOnboarding();
-        if (cancelled || done) {
-          return;
-        }
-        const snapshot = await getAllDevicePermissionsSnapshot();
-        const needsPrompt = Object.values(snapshot).some(
-          (entry) => !entry.granted
-        );
-        if (!cancelled && needsPrompt) {
-          setVisible(true);
-        } else if (!cancelled) {
-          await markPermissionsOnboardingDone();
-        }
-      })();
-    });
+    let frameId = 0;
+    const timer = setTimeout(() => {
+      frameId = requestAnimationFrame(() => {
+        void (async () => {
+          const done = await hasCompletedPermissionsOnboarding();
+          if (cancelled || done) {
+            return;
+          }
+          const snapshot = await getAllDevicePermissionsSnapshot();
+          const needsPrompt = Object.values(snapshot).some(
+            (entry) => !entry.granted
+          );
+          if (!cancelled && needsPrompt) {
+            setVisible(true);
+          } else if (!cancelled) {
+            await markPermissionsOnboardingDone();
+          }
+        })();
+      });
+    }, 450);
 
     return () => {
       cancelled = true;
-      task.cancel();
+      clearTimeout(timer);
+      if (frameId) {
+        cancelAnimationFrame(frameId);
+      }
     };
   }, [ready]);
 

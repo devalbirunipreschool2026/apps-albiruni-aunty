@@ -18,7 +18,6 @@
     },
     "android": {
       "package": "com.albiruni.guru",
-      "edgeToEdgeEnabled": true,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
@@ -76,8 +75,7 @@
         {
           "icon": "./assets/images/notification-icon.png",
           "color": "#1E3A8A",
-          "defaultChannel": "albiruni_salam_v1",
-          "sounds": ["./assets/sounds/albiruni_notif.wav"]
+          "defaultChannel": "default"
         }
       ],
       "expo-sharing",

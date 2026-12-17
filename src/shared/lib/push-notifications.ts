@@ -25,18 +25,15 @@ setNotificationHandler({
   }),
 });
 
-export const NOTIFICATION_CHANNEL_ID = "albiruni_salam_v1";
-
 let startupPermissionRequested = false;
 
 export async function ensureAndroidNotificationChannel(): Promise<void> {
   if (Platform.OS !== "android") {
     return;
   }
-  await setNotificationChannelAsync(NOTIFICATION_CHANNEL_ID, {
+  await setNotificationChannelAsync("default", {
     name: "Al-Biruni Notifikasi",
     importance: AndroidImportance.HIGH,
-    sound: "albiruni_notif.wav",
     vibrationPattern: [0, 250, 250, 250],
     lightColor: "#1E3A8A",
   });
