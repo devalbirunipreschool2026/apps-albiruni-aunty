@@ -5,11 +5,12 @@ on:
 
 jobs:
   build-ios-release:
-    runs-on: macos-15
+    runs-on: xcode-27
     env:
       EXPO_PUBLIC_API_BASE_URL: https://admin.albiruni.sch.id/api/v1
       EXPO_PUBLIC_S3_MEDIA_BASE_URL: https://s3.nevaobjects.id/albiruni-media
       NODE_ENV: production
+      CI: "1"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -17,14 +18,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Expo Prebuild (iOS)
-        run: npx expo prebuild --platform ios --non-interactive --no-install
+        run: npx expo prebuild --platform ios --no-install
 
       - name: Set Node path for Xcode
         run: echo "export NODE_BINARY=$(command -v node)" > ios/.xcode.env.local
@@ -43,7 +44,7 @@ jobs:
             -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build \
+            -derivedDataPath DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -53,7 +54,7 @@ jobs:
       - name: Verify JS Bundle & Package Unsigned .ipa
         working-directory: ios
         run: |
-          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          APP_PATH=$(find DerivedData/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           if [ ! -f "$APP_PATH/main.jsbundle" ]; then
             echo "ERROR: main.jsbundle tidak ditemukan di dalam $APP_PATH"
             exit 1
